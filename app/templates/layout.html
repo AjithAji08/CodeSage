@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CodeSage - AI Code Review{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🧙‍♂️ CodeSage</h1>
+                <p class="tagline">AI-Powered Code Review</p>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showNewReviewModal()">New Review</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 CodeSage. Powered by Claude AI & FastAPI.</p>
+        </div>
+    </footer>
+
+    <!-- New Review Modal -->
+    <div id="newReviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNewReviewModal()">&times;</span>
+            <h2>Create New Review</h2>
+            <form id="newReviewForm" onsubmit="submitNewReview(event)">
+                <div class="form-group">
+                    <label for="repoName">Repository (owner/repo)</label>
+                    <input type="text" id="repoName" name="repoName" placeholder="e.g., facebook/react" required>
+                </div>
+                <div class="form-group">
+                    <label for="prNumber">Pull Request Number</label>
+                    <input type="number" id="prNumber" name="prNumber" placeholder="e.g., 123" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Start Review</button>
+            </form>
+            <div id="reviewStatus" class="review-status"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

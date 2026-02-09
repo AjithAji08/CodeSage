@@ -1,0 +1,122 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="review-detail">
+    <div class="review-detail-header">
+        <div class="breadcrumb">
+            <a href="/">Dashboard</a> / Review #{{ review.id }}
+        </div>
+
+        <div class="pr-info">
+            <h2>
+                <a href="{{ review.pr_url }}" target="_blank" class="pr-link">
+                    {{ review.repo_full_name }}#{{ review.pr_number }}
+                </a>
+            </h2>
+            <p class="pr-title">{{ review.pr_title }}</p>
+
+            <div class="pr-meta">
+                <span class="meta-item">👤 {{ review.pr_author }}</span>
+                <span class="meta-item">📅 {{ review.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                <span class="meta-item">💬 {{ total_comments }} comments</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="review-summary">
+        <h3>Review Summary</h3>
+        <div class="summary-grid">
+            <div class="summary-card severity-critical">
+                <div class="summary-count">{{ comments_by_severity.critical|length }}</div>
+                <div class="summary-label">Critical</div>
+            </div>
+            <div class="summary-card severity-high">
+                <div class="summary-count">{{ comments_by_severity.high|length }}</div>
+                <div class="summary-label">High</div>
+            </div>
+            <div class="summary-card severity-medium">
+                <div class="summary-count">{{ comments_by_severity.medium|length }}</div>
+                <div class="summary-label">Medium</div>
+            </div>
+            <div class="summary-card severity-low">
+                <div class="summary-count">{{ comments_by_severity.low|length }}</div>
+                <div class="summary-label">Low</div>
+            </div>
+            <div class="summary-card severity-info">
+                <div class="summary-count">{{ comments_by_severity.info|length }}</div>
+                <div class="summary-label">Info</div>
+            </div>
+        </div>
+
+        <div class="category-tags">
+            {% for category, count in category_counts.items() %}
+            <span class="category-tag category-{{ category }}">{{ category }}: {{ count }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="review-comments">
+        <h3>Review Comments</h3>
+
+        {% for severity in ['critical', 'high', 'medium', 'low', 'info'] %}
+        {% if comments_by_severity[severity]|length > 0 %}
+        <div class="severity-section">
+            <h4 class="severity-heading severity-{{ severity }}">
+                {{ severity|upper }} ({{ comments_by_severity[severity]|length }})
+            </h4>
+
+            {% for comment in comments_by_severity[severity] %}
+            <div class="comment-card severity-{{ severity }}">
+                <div class="comment-header">
+                    <div class="comment-title">
+                        <span class="category-badge category-{{ comment.category.value }}">
+                            {{ comment.category.value }}
+                        </span>
+                        <h5>{{ comment.title }}</h5>
+                    </div>
+                    <span class="severity-badge severity-{{ severity }}">{{ severity }}</span>
+                </div>
+
+                <div class="comment-body">
+                    <div class="comment-file">
+                        📄 {{ comment.file_path }}
+                        {% if comment.line_number %}
+                        <span class="line-number">Line {{ comment.line_number }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="comment-description">
+                        <strong>Issue:</strong>
+                        <p>{{ comment.description }}</p>
+                    </div>
+
+                    {% if comment.code_snippet %}
+                    <div class="code-snippet">
+                        <strong>Code:</strong>
+                        <pre><code>{{ comment.code_snippet }}</code></pre>
+                    </div>
+                    {% endif %}
+
+                    {% if comment.suggestion %}
+                    <div class="comment-suggestion">
+                        <strong>💡 Suggestion:</strong>
+                        <p>{{ comment.suggestion }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% if total_comments == 0 %}
+        <div class="empty-state">
+            <div class="empty-icon">✅</div>
+            <h3>No issues found</h3>
+            <p>This pull request looks good!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

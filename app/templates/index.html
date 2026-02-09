@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>Recent Code Reviews</h2>
+        <button class="btn btn-primary" onclick="showNewReviewModal()">+ New Review</button>
+    </div>
+
+    {% if reviews %}
+    <div class="reviews-grid">
+        {% for review in reviews %}
+        <div class="review-card status-{{ review.status }}">
+            <div class="review-header">
+                <div class="review-meta">
+                    <h3>
+                        <a href="{{ review.pr_url }}" target="_blank" class="pr-link">
+                            {{ review.repo_full_name }}#{{ review.pr_number }}
+                        </a>
+                    </h3>
+                    <p class="pr-title">{{ review.pr_title }}</p>
+                </div>
+                <span class="status-badge status-{{ review.status }}">{{ review.status }}</span>
+            </div>
+
+            <div class="review-info">
+                <div class="info-item">
+                    <span class="label">Author:</span>
+                    <span class="value">{{ review.pr_author }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Created:</span>
+                    <span class="value">{{ review.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Comments:</span>
+                    <span class="value">{{ review.comments|length }}</span>
+                </div>
+            </div>
+
+            {% if review.status == 'completed' %}
+            <div class="review-actions">
+                <a href="/review/{{ review.id }}" class="btn btn-secondary">View Review</a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <h3>No reviews yet</h3>
+        <p>Create your first code review to get started</p>
+        <button class="btn btn-primary" onclick="showNewReviewModal()">Create Review</button>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
