@@ -1,6 +1,6 @@
-"""AI-powered code review service using Claude"""
+"""AI-powered code review service using Google Gemini"""
 
-from anthropic import Anthropic
+import google.generativeai as genai
 from typing import List, Dict
 import os
 import json
@@ -11,15 +11,19 @@ load_dotenv()
 
 
 class ReviewService:
-    """Service for AI-powered code review using Claude"""
+    """Service for AI-powered code review using Google Gemini"""
     
     def __init__(self, api_key: str = None):
-        """Initialize Anthropic client"""
-        self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
+        """Initialize Gemini client"""
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
-            raise ValueError("Anthropic API key is required")
-        self.client = Anthropic(api_key=self.api_key)
-        self.model = "claude-3-5-sonnet-20241022"
+            raise ValueError("Gemini API key is required")
+        
+        # Configure Gemini
+        genai.configure(api_key=self.api_key)
+        
+        # Use Gemini 1.5 Flash (free tier)
+        self.model = genai.GenerativeModel('gemini-1.5-flash')
     
     def create_review_prompt(self, pr_info: Dict, diff: str) -> str:
         """
@@ -78,22 +82,22 @@ Return your response as a JSON array of review comments. Each comment should hav
 If no issues are found, return an empty array: []
 
 Focus on actionable feedback. Be constructive and specific. Prioritize critical issues.
+Return ONLY the JSON array, no additional text.
 """
         return prompt
     
     def parse_review_response(self, response_text: str) -> List[Dict]:
         """
-        Parse Claude's response into structured review comments
+        Parse Gemini's response into structured review comments
         
         Args:
-            response_text: Raw response from Claude
+            response_text: Raw response from Gemini
             
         Returns:
             List of review comment dictionaries
         """
         try:
             # Try to extract JSON from the response
-            # Claude might wrap it in markdown code blocks
             text = response_text.strip()
             
             # Remove markdown code blocks if present
@@ -177,18 +181,17 @@ Focus on actionable feedback. Be constructive and specific. Prioritize critical 
         try:
             prompt = self.create_review_prompt(pr_info, diff)
             
-            # Call Claude API
-            message = self.client.messages.create(
-                model=self.model,
-                max_tokens=4096,
-                temperature=0.3,
-                messages=[
-                    {"role": "user", "content": prompt}
-                ]
+            # Call Gemini API
+            response = self.model.generate_content(
+                prompt,
+                generation_config=genai.types.GenerationConfig(
+                    temperature=0.3,
+                    max_output_tokens=4096,
+                )
             )
             
             # Extract response text
-            response_text = message.content[0].text
+            response_text = response.text
             
             # Parse and return comments
             comments = self.parse_review_response(response_text)

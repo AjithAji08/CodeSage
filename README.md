@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-green.svg)](https://fastapi.tiangolo.com/)
-[![Claude](https://img.shields.io/badge/Claude-3.5%20Sonnet-purple.svg)](https://www.anthropic.com/)
+[![Gemini](https://img.shields.io/badge/Gemini-1.5%20Flash-purple.svg)](https://ai.google.dev/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
@@ -17,7 +17,7 @@
 
 ## ✨ Features
 
-- 🤖 **AI-Powered Reviews**: Leverages Claude 3.5 Sonnet for intelligent code analysis
+- 🤖 **AI-Powered Reviews**: Leverages Google Gemini 1.5 Flash for intelligent code analysis (FREE!)
 - 🔍 **Multi-Category Analysis**: Detects bugs, security issues, performance problems, style issues, and more
 - 📊 **Severity Levels**: Categorizes issues from critical to informational
 - 🎯 **GitHub Integration**: Seamlessly integrates with GitHub PRs via webhooks
@@ -44,7 +44,7 @@ CodeSage analyzes your code across multiple dimensions:
 
 - Python 3.9 or higher
 - GitHub Personal Access Token
-- Anthropic API Key
+- Google Gemini API Key (FREE at ai.google.dev)
 
 ### Installation
 
@@ -67,7 +67,7 @@ cp .env.example .env
 Edit `.env` and add your credentials:
 ```env
 GITHUB_TOKEN=your_github_personal_access_token
-ANTHROPIC_API_KEY=your_anthropic_api_key
+GEMINI_API_KEY=your_gemini_api_key
 WEBHOOK_SECRET=your_random_secret_string
 ```
 
@@ -110,8 +110,8 @@ Now CodeSage will automatically review all new and updated PRs!
        │
        ▼
 ┌─────────────┐      ┌──────────────┐
-│   FastAPI   │─────▶│   Claude AI  │
-│   Backend   │      │  (Anthropic) │
+│   FastAPI   │─────▶│  Gemini AI   │
+│   Backend   │      │   (Google)   │
 └──────┬──────┘      └──────────────┘
        │
        ▼
@@ -171,7 +171,7 @@ CodeSage/
 
 2. Add environment variables:
    - `GITHUB_TOKEN`
-   - `ANTHROPIC_API_KEY`
+   - `GEMINI_API_KEY`
    - `WEBHOOK_SECRET`
 
 3. Deploy!
@@ -220,7 +220,7 @@ black app/
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `GITHUB_TOKEN` | GitHub Personal Access Token | Yes |
-| `ANTHROPIC_API_KEY` | Anthropic Claude API Key | Yes |
+| `GEMINI_API_KEY` | Google Gemini API Key | Yes |
 | `WEBHOOK_SECRET` | Secret for GitHub webhook validation | Yes |
 | `DATABASE_URL` | SQLite database path | No (default: `sqlite:///./codesage.db`) |
 | `DEBUG` | Enable debug mode | No (default: `True`) |
@@ -244,7 +244,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - [FastAPI](https://fastapi.tiangolo.com/) - Modern web framework
-- [Anthropic Claude](https://www.anthropic.com/) - AI-powered code analysis
+- [Google Gemini](https://ai.google.dev/) - AI-powered code analysis (FREE!)
 - [PyGithub](https://pygithub.readthedocs.io/) - GitHub API wrapper
 - [SQLAlchemy](https://www.sqlalchemy.org/) - Database ORM
 
